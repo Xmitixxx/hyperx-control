@@ -1,0 +1,46 @@
+name: hyperx-control
+arch: amd64
+platform: linux
+version: "${HYPERX_VERSION}"
+release: '1'
+section: sound
+priority: optional
+maintainer: HyperX Control contributors
+description: Independent desktop utility for HyperX headsets on Linux
+license: GPL-2.0-only
+
+contents:
+  - src: "${HYPERX_BIN}"
+    dst: /usr/bin/hyperx-control
+    file_info: { mode: 0755 }
+  - src: packaging/hyperx-control.desktop
+    dst: /usr/share/applications/hyperx-control.desktop
+  - src: packaging/hyperx-control.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/hyperx-control.svg
+  - src: packaging/udev/70-hyperx-control.rules
+    dst: /usr/lib/udev/rules.d/70-hyperx-control.rules
+  - src: LICENSE
+    dst: /usr/share/doc/hyperx-control/copyright
+  - src: THIRD_PARTY.md
+    dst: /usr/share/doc/hyperx-control/THIRD_PARTY.md
+  - src: packaging/assets/HEADSET_PHOTOS.md
+    dst: /usr/share/doc/hyperx-control/packaging/assets/HEADSET_PHOTOS.md
+
+overrides:
+  deb:
+    depends: [libc6 (>= 2.28), libgl1, libegl1, libxkbcommon0, libwayland-client0, pulseaudio-utils]
+    recommends: [libnotify-bin]
+    suggests: [pipewire-bin, swh-plugins, headsetcontrol]
+  rpm:
+    depends:
+      - glibc >= 2.28
+      - libGL.so.1()(64bit)
+      - libEGL.so.1()(64bit)
+      - libxkbcommon.so.0()(64bit)
+      - libwayland-client.so.0()(64bit)
+      - /usr/bin/pactl
+    recommends: [/usr/bin/notify-send, /usr/bin/pw-cli]
+    suggests: [headsetcontrol, ladspa-swh-plugins]
+  archlinux:
+    depends: [glibc, libglvnd, libxkbcommon, wayland, libpulse]
+    suggests: [libnotify, pipewire, pipewire-audio, swh-plugins, headsetcontrol]

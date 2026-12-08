@@ -1,0 +1,3 @@
+# Device-scoped HID access for the HyperX Cloud Alpha Wireless dongle.
+# 70- prefix lets systemd's 73-seat-late.rules apply the uaccess ACL.
+ACTION!="remove", SUBSYSTEM=="hidraw", ATTRS{idVendor}=="03f0", ATTRS{idProduct}=="098d", TAG+="uaccess"

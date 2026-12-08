@@ -1,0 +1,29 @@
+# Build from the source archive produced by scripts/package.sh.
+pkgname=hyperx-control
+pkgver=0.1.0
+pkgrel=1
+pkgdesc='HyperX headset control for Linux'
+arch=('x86_64' 'aarch64')
+license=('GPL-2.0-only')
+depends=('gcc-libs' 'glibc' 'libxkbcommon' 'wayland' 'libglvnd' 'libnotify')
+makedepends=('cargo' 'pkgconf')
+optdepends=('libpulse: audio volume and mute via pactl' 'pipewire: command-line tools for equalizer' 'pipewire-audio: built-in equalizer filters' 'swh-plugins: equalizer on PulseAudio' 'headsetcontrol: additional headset support')
+source=("hyperx-control-$pkgver-source.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cargo build --release --locked
+}
+
+check() {
+    cargo test --locked --all-targets
+}
+
+package() {
+    install -Dm755 target/release/hyperx-control "$pkgdir/usr/bin/hyperx-control"
+    install -Dm644 packaging/hyperx-control.desktop "$pkgdir/usr/share/applications/hyperx-control.desktop"
+    install -Dm644 packaging/hyperx-control.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/hyperx-control.svg"
+    install -Dm644 packaging/udev/70-hyperx-control.rules "$pkgdir/usr/lib/udev/rules.d/70-hyperx-control.rules"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/hyperx-control/LICENSE"
+    install -Dm644 THIRD_PARTY.md "$pkgdir/usr/share/doc/hyperx-control/THIRD_PARTY.md"
+}
