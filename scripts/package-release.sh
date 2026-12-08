@@ -43,12 +43,7 @@ install -Dm644 packaging/udev/70-hyperx-control.rules "$appdir/usr/share/hyperx-
 install -Dm644 LICENSE "$appdir/usr/share/doc/$name/LICENSE"
 install -Dm644 THIRD_PARTY.md "$appdir/usr/share/doc/$name/THIRD_PARTY.md"
 install -Dm644 packaging/assets/HEADSET_PHOTOS.md "$appdir/usr/share/doc/$name/packaging/assets/HEADSET_PHOTOS.md"
-cat > "$appdir/AppRun" <<'RUN'
-#!/bin/sh
-app_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-exec "$app_dir/usr/bin/hyperx-control" "$@"
-RUN
-chmod 755 "$appdir/AppRun"
+install -m755 packaging/AppRun "$appdir/AppRun"
 ARCH=x86_64 APPIMAGE_EXTRACT_AND_RUN=1 "$appimagetool_command" --no-appstream "$appdir" "$work/result/${name}-${HYPERX_VERSION}-x86_64.AppImage"
 
 tar --exclude=.git --exclude=target --exclude=dist -czf "$work/result/${name}-${HYPERX_VERSION}-source.tar.gz" .

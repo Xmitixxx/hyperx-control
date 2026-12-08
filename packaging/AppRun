@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+app_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export HYPERX_CONTROL_APPIMAGE=1
+
+# Wayland compositors resolve window icons through a matching desktop entry.
+if [[ -n ${APPIMAGE:-} && $APPIMAGE == /* ]]; then
+    data_dir=${XDG_DATA_HOME:-$HOME/.local/share}
+    icon_path=$data_dir/icons/hicolor/256x256/apps/hyperx-control-appimage.png
+    desktop_path=$data_dir/applications/hyperx-control-appimage.desktop
+    if mkdir -p -- "$(dirname -- "$icon_path")" "$(dirname -- "$desktop_path")" &&
+        cp -- "$app_dir/hyperx-control.png" "$icon_path"; then
+        desktop_exec=$APPIMAGE
+        desktop_exec=${desktop_exec//\\/\\\\}
+        desktop_exec=${desktop_exec//\"/\\\"}
+        desktop_exec=${desktop_exec//\$/\\\$}
+        desktop_exec=${desktop_exec//\`/\\\`}
+        desktop_exec=${desktop_exec//%/%%}
+        desktop_exec=${desktop_exec//\\/\\\\}
+        desktop_exec=${desktop_exec//$'\n'/\\n}
+        desktop_exec=${desktop_exec//$'\r'/\\r}
+        {
+            printf '%s\n' '[Desktop Entry]' 'Type=Application' 'Name=HyperX Control (AppImage)'
+            printf 'Exec="%s"\n' "$desktop_exec"
+            printf '%s\n' 'Icon=hyperx-control-appimage' 'Terminal=false' 'Categories=Settings;HardwareSettings;' 'StartupWMClass=hyperx-control-appimage'
+        } > "$desktop_path" || true
+    fi
+fi
+exec "$app_dir/usr/bin/hyperx-control" "$@"

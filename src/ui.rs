@@ -27,7 +27,11 @@ const PAGES: [&str; 5] = ["Audio", "Égaliseur", "Casque", "Profils", "Paramètr
 pub fn run(screenshot: Option<PathBuf>, page: usize, preview_eq_editor: bool) -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_app_id("hyperx-control")
+            .with_app_id(if std::env::var_os("HYPERX_CONTROL_APPIMAGE").is_some() {
+                "hyperx-control-appimage"
+            } else {
+                "hyperx-control"
+            })
             .with_icon(
                 eframe::icon_data::from_png_bytes(include_bytes!(
                     "../packaging/icons/hyperx-control.png"
