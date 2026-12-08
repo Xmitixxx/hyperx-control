@@ -8,20 +8,20 @@ HyperX Control is an independent Rust desktop app for managing HyperX headsets o
 
 Download the x86_64 package for your distribution from [GitHub Releases](https://github.com/Xmitixyt/hyperx-control/releases).
 
-| Distribution | Install HyperX Control 0.1.0 |
+| Distribution | Install HyperX Control 0.1.1 |
 | --- | --- |
-| Debian, Ubuntu, Linux Mint | `sudo apt install ./hyperx-control_0.1.0-1_amd64.deb` |
-| Fedora | `sudo dnf install ./hyperx-control-0.1.0-1.x86_64.rpm` |
-| openSUSE | `sudo zypper install ./hyperx-control-0.1.0-1.x86_64.rpm` |
-| Arch Linux, EndeavourOS | `sudo pacman -U ./hyperx-control-0.1.0-1-x86_64.pkg.tar.zst` |
+| Debian, Ubuntu, Linux Mint | `sudo apt install ./hyperx-control_0.1.1-1_amd64.deb` |
+| Fedora | `sudo dnf install ./hyperx-control-0.1.1-1.x86_64.rpm` |
+| openSUSE | `sudo zypper install ./hyperx-control-0.1.1-1.x86_64.rpm` |
+| Arch Linux, EndeavourOS | `sudo pacman -U ./hyperx-control-0.1.1-1-x86_64.pkg.tar.zst` |
 
 The native packages install a desktop launcher and a udev rule for the Cloud Alpha Wireless. Reconnect its USB dongle after installation. Keep your normal desktop user when running the app.
 
 To run the AppImage:
 
 ```bash
-chmod +x hyperx-control-0.1.0-x86_64.AppImage
-./hyperx-control-0.1.0-x86_64.AppImage
+chmod +x hyperx-control-0.1.1-x86_64.AppImage
+./hyperx-control-0.1.1-x86_64.AppImage
 ```
 
 If FUSE is unavailable, pass `--appimage-extract-and-run`. The AppImage uses the host's graphics libraries and audio services. If the Cloud Alpha Wireless is detected but access is denied, use [install-udev.sh](scripts/install-udev.sh) from the source archive, then reconnect the dongle.
@@ -34,7 +34,7 @@ The native driver supports the HP HyperX Cloud Alpha Wireless USB dongle (`03f0:
 
 For other models, hardware controls depend on the capabilities reported by [HeadsetControl](https://github.com/Sapd/HeadsetControl). Install it with its udev rules if your package manager has it, or use the source installer below. Detected HyperX headsets appear under **Headset**, with a selector when more than one device is present. See the [compatibility guide](docs/COMPATIBILITY.md) for model coverage and troubleshooting.
 
-Version 0.1.0 has no firmware updater and has no DTS Headphone:X processing. The AppImage and native package contents were checked on Arch Linux. Installation on the Debian and RPM families still needs testing. See the [validation record](docs/VALIDATION.md).
+Version 0.1.1 has no firmware updater and has no DTS Headphone:X processing. The AppImage and native package contents were checked on Arch Linux. Installation on the Debian and RPM families still needs testing. See the [validation record](docs/VALIDATION.md).
 
 ## Equalizer and profiles
 
@@ -85,7 +85,7 @@ Use `hyperx-control --help` for all commands. Build without the desktop interfac
 
 ## Build release packages
 
-Install [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) and Zig. The portable builds were tested with cargo-zigbuild 0.24.1 and Zig 0.14.1. The packaging script also needs `nfpm`, `appimagetool`, and `rsvg-convert` on your PATH.
+Install [cargo-zigbuild](https://github.com/rust-cross/cargo-zigbuild) and Zig. The portable builds were tested with cargo-zigbuild 0.24.1 and Zig 0.14.1. The packaging script also needs `nfpm`, `appimagetool` on your PATH.
 
 ```bash
 cargo fmt --check

@@ -1,6 +1,6 @@
 # Build from the source archive produced by scripts/package.sh.
 pkgname=hyperx-control
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc='HyperX headset control for Linux'
 arch=('x86_64' 'aarch64')
@@ -22,7 +22,7 @@ check() {
 package() {
     install -Dm755 target/release/hyperx-control "$pkgdir/usr/bin/hyperx-control"
     install -Dm644 packaging/hyperx-control.desktop "$pkgdir/usr/share/applications/hyperx-control.desktop"
-    install -Dm644 packaging/hyperx-control.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/hyperx-control.svg"
+    install -Dm644 packaging/icons/hyperx-control.png "$pkgdir/usr/share/icons/hicolor/256x256/apps/hyperx-control.png"
     install -Dm644 packaging/udev/70-hyperx-control.rules "$pkgdir/usr/lib/udev/rules.d/70-hyperx-control.rules"
     install -Dm644 LICENSE "$pkgdir/usr/share/licenses/hyperx-control/LICENSE"
     install -Dm644 THIRD_PARTY.md "$pkgdir/usr/share/doc/hyperx-control/THIRD_PARTY.md"

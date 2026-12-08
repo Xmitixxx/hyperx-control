@@ -15,7 +15,7 @@ while (( $# > 0 )); do
         *) printf 'Usage: %s [--portable] [--arch x86_64|aarch64] [--appimage]\n' "$0" >&2; exit 2 ;;
     esac
 done
-package_name=hyperx-control-0.1.0-$package_arch
+package_name=hyperx-control-0.1.1-$package_arch
 binary_path=target/release/hyperx-control
 if (( portable_build )); then
     rust_target=$package_arch-unknown-linux-gnu
@@ -41,13 +41,14 @@ cp -r packaging scripts docs "$package_dir/"
 cp README.md LICENSE THIRD_PARTY.md Cargo.lock "$package_dir/"
 tar -czf "dist/$package_name.tar.gz" -C "$staging_dir" "$package_name"
 # Corresponding source accompanies the binary for GPL compliance.
-tar --exclude=.git --exclude=target --exclude=dist -czf dist/hyperx-control-0.1.0-source.tar.gz .
+tar --exclude=.git --exclude=target --exclude=dist -czf dist/hyperx-control-0.1.1-source.tar.gz .
 if (( appimage_build )); then
     command -v appimagetool >/dev/null || { printf 'Install appimagetool and try again.\n' >&2; exit 1; }
     app_dir=$staging_dir/HyperX_Control.AppDir
     mkdir -p "$app_dir/usr/bin"
     cp "$binary_path" "$app_dir/usr/bin/"
-    cp packaging/hyperx-control.desktop packaging/hyperx-control.svg "$app_dir/"
+    cp packaging/hyperx-control.desktop "$app_dir/"
+    cp packaging/icons/hyperx-control.png "$app_dir/"
     printf '#!/bin/sh\napp_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)\nexec "$app_dir/usr/bin/hyperx-control" "$@"\n' > "$app_dir/AppRun"
     chmod +x "$app_dir/AppRun"
     ARCH=$package_arch appimagetool "$app_dir" "dist/$package_name.AppImage"

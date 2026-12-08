@@ -37,8 +37,7 @@ nfpm package --config "$config" --packager archlinux --target "$work/result/${na
 appdir=$work/HyperX_Control.AppDir
 install -Dm755 "$HYPERX_BIN" "$appdir/usr/bin/$name"
 install -Dm644 packaging/hyperx-control.desktop "$appdir/$name.desktop"
-install -Dm644 packaging/hyperx-control.svg "$appdir/$name.svg"
-rsvg-convert -w 256 -h 256 -o "$appdir/$name.png" "$appdir/$name.svg"
+install -Dm644 packaging/icons/hyperx-control.png "$appdir/$name.png"
 ln -s "$name.png" "$appdir/.DirIcon"
 install -Dm644 packaging/udev/70-hyperx-control.rules "$appdir/usr/share/hyperx-control/70-hyperx-control.rules"
 install -Dm644 LICENSE "$appdir/usr/share/doc/$name/LICENSE"

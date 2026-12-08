@@ -10,6 +10,7 @@ fi
 [[ $install_prefix == /* ]] || exit 2
 rm -f -- "$install_prefix/libexec/hyperx-control/headsetcontrol" "$install_prefix/bin/hyperx-control" \
     "$install_prefix/share/applications/hyperx-control.desktop" \
+    "$install_prefix/share/icons/hicolor/256x256/apps/hyperx-control.png" \
     "$install_prefix/share/icons/hicolor/scalable/apps/hyperx-control.svg" \
     "$install_prefix/share/hyperx-control/70-hyperx-control.rules" \
     "$install_prefix/share/licenses/hyperx-control/LICENSE" \

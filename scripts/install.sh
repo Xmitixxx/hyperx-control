@@ -25,7 +25,8 @@ fi
 if (( install_deps )); then "$project_dir/scripts/install-dependencies.sh"; fi
 python3 "$project_dir/scripts/install-headsetcontrol.py" "$install_prefix"
 install -Dm755 "$binary_path" "$install_prefix/bin/hyperx-control"
-install -Dm644 "$project_dir/packaging/hyperx-control.svg" "$install_prefix/share/icons/hicolor/scalable/apps/hyperx-control.svg"
+install -Dm644 "$project_dir/packaging/icons/hyperx-control.png" "$install_prefix/share/icons/hicolor/256x256/apps/hyperx-control.png"
+rm -f -- "$install_prefix/share/icons/hicolor/scalable/apps/hyperx-control.svg"
 install -Dm644 "$project_dir/packaging/udev/70-hyperx-control.rules" "$install_prefix/share/hyperx-control/70-hyperx-control.rules"
 install -Dm644 "$project_dir/LICENSE" "$install_prefix/share/licenses/hyperx-control/LICENSE"
 install -Dm644 "$project_dir/README.md" "$install_prefix/share/doc/hyperx-control/README.md"

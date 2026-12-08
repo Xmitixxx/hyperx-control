@@ -2,6 +2,8 @@ use super::*;
 use anyhow::{Context, Result, ensure};
 use std::path::Path;
 
+const APP_ICON: &[u8] = include_bytes!("../../packaging/icons/hyperx-control-dev.png");
+
 const MODELS: &[&str] = &[
     "Cloud III",
     "Cloud III Wireless",
@@ -29,11 +31,14 @@ pub fn run_preview(
     screenshot: Option<PathBuf>,
 ) -> eframe::Result {
     let title = "HyperX Control — Développement";
+    let icon = eframe::icon_data::from_png_bytes(APP_ICON)
+        .expect("the embedded development icon must be a valid PNG");
     eframe::run_native(
         title,
         eframe::NativeOptions {
             viewport: egui::ViewportBuilder::default()
                 .with_app_id("hyperx-control-dev")
+                .with_icon(icon)
                 .with_inner_size([1220., 709.])
                 .with_min_inner_size([980., 680.]),
             ..Default::default()
